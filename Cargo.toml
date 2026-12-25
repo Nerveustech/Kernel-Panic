@@ -1,0 +1,24 @@
+[package]
+name = "kernel_panic"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+
+[[bin]]
+name = "kernel_panic"
+test = false
+bench = false
+
+[dependencies]
+limine = "0.6.5"
+spin = { version = "0.12.3", default-features = false, features = ["spin_mutex"] }
+uart_16550 = "0.10.0"
+x86_64 = "0.15.5"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = true
